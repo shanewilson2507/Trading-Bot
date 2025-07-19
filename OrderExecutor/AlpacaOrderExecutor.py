@@ -5,7 +5,7 @@ import config.AlpacaConfig as config
 import datetime
 
 class AlpacaOrderExecutor:
-    def __init__(self, alpaca_client: TradingClient = TradingClient( api_key = config.ALPACA_API_KEY, secret_key = config.ALPACA_SECRET_KEY)):
+    def __init__(self, alpaca_client: TradingClient):
         self.client: TradingClient = alpaca_client
 
     def execute_signal(self, signal: str, symbol: str, qty: int = 10):
@@ -15,16 +15,16 @@ class AlpacaOrderExecutor:
         try:
             if signal == "BUY":
                 self.buy(symbol, qty)
-                print(f"BUY {symbol} QTY: {qty} DATETIME: {datetime.datetime.now()} ")
+                print(f"[Executor] BUY {symbol} QTY: {qty} DATETIME: {datetime.datetime.now()} ")
             elif signal == "SELL":
                 self.sell(symbol, qty)
-                print(f"SELL {symbol} QTY: {qty} DATETIME: {datetime.datetime.now()} ")
+                print(f"[Executor] SELL {symbol} QTY: {qty} DATETIME: {datetime.datetime.now()} ")
             else:
                 # HOLD or unknown signal: do nothing
-                print(f"HOLD {symbol} DATETIME: {datetime.datetime.now()}")
+                print(f"[Executor] HOLD {symbol} DATETIME: {datetime.datetime.now()}")
                 pass
         except Exception as e:
-            print(f"Failed to execute {signal} order: {e}")
+            print(f"[Executor] Failed to execute {signal} order: {e}")
 
     def buy(self, symbol: str, qty: int):
         """
