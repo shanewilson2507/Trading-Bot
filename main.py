@@ -6,4 +6,8 @@ def main():
     bot.run()
 
 if __name__ == "__main__":
-    main()
+    from DataProvider.DataFetcher.AlpacaHistoricalDataFetcher import AlpacaHistoricalDataFetcher
+    fetcher = AlpacaHistoricalDataFetcher()
+    data = fetcher.fetch_previous_market_data("AAPL",10)
+    print(data.size)
+    print(data)
